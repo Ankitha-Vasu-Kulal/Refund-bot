@@ -1,0 +1,18 @@
+# Ignore environment variables
+.env
+
+# Python cache and compiled files
+__pycache__/
+*.pyc
+*.pyo
+
+# Streamlit temporary files
+.streamlit/
+
+# VS Code or other editor files
+.vscode/
+.idea/
+
+# OS-specific
+.DS_Store
+Thumbs.db
