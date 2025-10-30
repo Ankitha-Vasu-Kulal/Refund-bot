@@ -1,5 +1,6 @@
 import streamlit as st
 from utils.helpers import reset_state
+from utils.orchestrator_utils import process_and_enqueue
 
 def run_refund_stage():
     refund_data = st.session_state.refund_result
@@ -16,12 +17,19 @@ def run_refund_stage():
         for desc in refund_data["eligible_items"]
     ]
     total_refund = refund_data["refund_amount"]
+
     st.markdown(f"""
     We've received your refund request and are processing it as soon as possible. 
     You’ll be able to check for updates shortly.
     """)
+
+    selected_item_names = st.session_state.get("selected_item_names", [])
+    loyalty_number = st.session_state.get("loyalty_number", "")
+    process_and_enqueue(refund_data, parsed, st.session_state.get("phone_number", ""), selected_item_names,loyalty_number)
+
     st.session_state.stage = "end"
     if st.button("Clear"):
         reset_state()
         st.session_state.messages.clear()
         st.rerun()
+

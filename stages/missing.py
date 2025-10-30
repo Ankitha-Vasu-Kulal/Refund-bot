@@ -36,6 +36,7 @@ def run_missing_stage():
 
         if st.button("Submit", use_container_width=True):
             if selected_missing:
+                st.session_state.selected_item_names = selected_missing
                 # Append user message for selections
                 st.session_state.messages.append({
                     "role": "user",
