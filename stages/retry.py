@@ -6,7 +6,7 @@ def run_retry_stage():
 
     col1, col_space, col2 = st.columns([2, 6, 1])
     with col1:
-        if st.button("📝 Edit Details", key="retry_edit"):
+        if st.button("Edit Details", key="retry_edit"):
             st.session_state["previous_stage"] = "retry"
             st.session_state.stage = "edit"
             st.rerun()
