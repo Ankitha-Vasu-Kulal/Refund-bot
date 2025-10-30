@@ -59,9 +59,9 @@ def run_confirm_stage():
                 st.session_state.pop(key, None)
 
             # Optionally clear only the image message from chat
-            st.session_state.messages = [
-                m for m in st.session_state.messages if "<img" not in m.get("content", "")
-            ]
+            # st.session_state.messages = [
+            #     m for m in st.session_state.messages if "<img" not in m.get("content", "")
+            # ]
 
             # Reset stage back to upload
             st.session_state.stage = "upload"
