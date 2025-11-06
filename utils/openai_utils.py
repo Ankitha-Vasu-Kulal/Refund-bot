@@ -1,8 +1,8 @@
 import requests
 from config.settings import API_KEY, API_URL
 
-def call_openai_invoice_extractor(image_b64):
-    """Send image to GPT-4o just to extract JSON data."""
+def call_openai_invoice_extractor(image_url):
+    """Send S3 image URL to GPT-4o for JSON extraction."""
     payload = {
         "model": "gpt-4o",
         "messages": [
@@ -28,7 +28,7 @@ def call_openai_invoice_extractor(image_b64):
                     },
                     {
                         "type": "image_url",
-                        "image_url": {"url": f"data:image/jpeg;base64,{image_b64}"}
+                        "image_url": {"url": image_url}  #  Directly use S3 link
                     }
                 ]
             }
@@ -37,12 +37,12 @@ def call_openai_invoice_extractor(image_b64):
 
     headers = {"Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
     response = requests.post(API_URL, headers=headers, json=payload, timeout=120)
+
     if response.status_code != 200:
         raise Exception(f"API Error {response.status_code}: {response.text}")
 
-    # Extract only JSON block, no extra message
-    content = response.json()["choices"][0]["message"]["content"].strip()
-    return content
+    return response.json()["choices"][0]["message"]["content"].strip()
+
 
 # def call_openai_message_generator(user_input, context="greeting"):
 #     """Generate friendly messages."""

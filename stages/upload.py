@@ -1,6 +1,7 @@
 import streamlit as st
-from utils.helpers import encode_image, extract_json_from_text, reset_state
+from utils.helpers import extract_json_from_text, reset_state
 from utils.openai_utils import call_openai_invoice_extractor
+from utils.s3_utils import upload_to_s3
 
 def run_upload_stage():
     # --- Initialize session states ---
@@ -82,17 +83,22 @@ def run_upload_stage():
         and "uploaded_file" not in st.session_state
         and uploaded_file
     ):
-        image_b64, image = encode_image(uploaded_file)
-        img_html = f'<img src="data:image/jpeg;base64,{image_b64}" width="200" style="border-radius:8px; margin-top:10px;"/>'
+        # Upload to S3
+        image_url = upload_to_s3(uploaded_file)
 
-        # Add user’s uploaded image message
+        if not image_url:
+            st.error("Failed to upload file to S3.")
+            return
+        print(f"The file uploaded successfully with the image url {image_url}")
+
+        img_html = f'<img src="{image_url}" width="200" style="border-radius:8px; margin-top:10px;"/>'
         st.session_state.messages.append({
             "role": "user",
             "content": img_html
         })
 
         with st.spinner("🔍 Extracting details..."):
-            response = call_openai_invoice_extractor(image_b64)
+            response = call_openai_invoice_extractor(image_url)
 
         extracted = extract_json_from_text(response)
         st.session_state.extracted_data = extracted

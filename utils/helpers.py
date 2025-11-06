@@ -10,11 +10,11 @@ def reset_state():
     st.session_state.extracted_data = {}
     st.session_state.refund_result = {}
 
-def encode_image(uploaded_file):
-    image = Image.open(uploaded_file)
-    buffered = io.BytesIO()
-    image.save(buffered, format="JPEG")
-    return base64.b64encode(buffered.getvalue()).decode("utf-8"), image
+# def encode_image(uploaded_file):
+#     image = Image.open(uploaded_file)
+#     buffered = io.BytesIO()
+#     image.save(buffered, format="JPEG")
+#     return base64.b64encode(buffered.getvalue()).decode("utf-8"), image
 
 def extract_json_from_text(text):
     try:
